@@ -129,7 +129,6 @@ def test_main_generates_all_artifacts(server, monkeypatch, tmp_path):
     assert data["stats"]["success"] == 1
     assert data["countries"]["JP"]["count"] == 1
     assert data["countries"]["JP"]["nodes"][0]["residential"] == "residential"
-    assert data["worker_host"].startswith("127.0.0.1")
 
     nodes_text = (tmp_path / "public" / "nodes.txt").read_text(encoding="utf-8")
     assert nodes_text.strip() == (

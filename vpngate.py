@@ -1424,7 +1424,6 @@ def build_outputs(
     raw_count: int,
     sstp_count: int,
     source: str,
-    worker_host: str,
     duration_s: float,
     timed_out: int,
     edge_total: int = 0,
@@ -1472,7 +1471,6 @@ def build_outputs(
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
         "source": source,
-        "worker_host": worker_host,
         "duration_s": round(duration_s, 1),
         "stats": stats,
         "countries": countries,
@@ -1707,13 +1705,11 @@ def main() -> None:
     edge_hosts, edge_total = resolve_edge_hosts(cfg, api_session)
     edge_alive = len(edge_hosts)
 
-    worker_host = urlsplit(cfg.worker_base).netloc or "unknown"
     data = build_outputs(
         results=results,
         raw_count=raw_count,
         sstp_count=sstp_count,
         source=source,
-        worker_host=worker_host,
         duration_s=time.time() - started,
         timed_out=timed_out,
         edge_total=edge_total,

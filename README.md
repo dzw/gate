@@ -112,7 +112,6 @@ on:
   "schema_version": 1,
   "generated_at": "2026-01-01 00:00:00 UTC",
   "source": "vpngate.net/api/iphone",
-  "worker_host": "abc.workers.dev",
   "duration_s": 68.2,
   "stats": {
     "raw_nodes": 95, "sstp_nodes": 87, "checked": 87,
